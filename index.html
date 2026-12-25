@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#6c5ce7" />
+  <title>Dany Social</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="authView" class="auth-view hidden">
+    <main class="auth-card">
+      <div class="brand-mark">D</div>
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authSubtitle" class="muted">Sign in to Dany Social</p>
+      <form id="authForm">
+        <label id="nameLabel" class="field hidden"><span>Name</span><input id="nameInput" type="text" autocomplete="name" /></label>
+        <label class="field"><span id="emailLabel">Email</span><input id="emailInput" type="email" autocomplete="email" required /></label>
+        <label class="field"><span id="passwordLabel">Password</span><input id="passwordInput" type="password" autocomplete="current-password" minlength="4" required /></label>
+        <button class="primary-button" type="submit" id="authSubmit">Sign in</button>
+      </form>
+      <button id="authSwitch" class="text-button" type="button">Create an account</button>
+      <button id="demoButton" class="secondary-button" type="button">Continue as guest</button>
+    </main>
+  </div>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="Home"><span class="brand-mark small">D</span><strong>Dany Social</strong></button>
+      <div class="top-actions">
+        <button id="languageButton" class="icon-button" type="button" aria-label="Change language">EN</button>
+        <button id="themeButton" class="icon-button" type="button" aria-label="Toggle theme">☾</button>
+        <button id="profileMenuButton" class="avatar-button" type="button" aria-label="Profile"></button>
+      </div>
+    </header>
+
+    <nav class="sidebar" aria-label="Main navigation">
+      <button class="nav-item active" data-view="feed"><span>⌂</span><b id="navHome">Home</b></button>
+      <button class="nav-item" data-view="explore"><span>⌕</span><b id="navExplore">Explore</b></button>
+      <button class="nav-item" data-view="notifications"><span>♢</span><b id="navNotifications">Notifications</b><em id="noticeCount" class="badge">3</em></button>
+      <button class="nav-item" data-view="profile"><span>◎</span><b id="navProfile">Profile</b></button>
+    </nav>
+
+    <main class="main-content">
+      <section id="feedView" class="view active">
+        <div class="composer card">
+          <div id="composerAvatar" class="avatar"></div>
+          <form id="postForm" class="composer-form">
+            <textarea id="postInput" maxlength="500" rows="2" placeholder="What is on your mind?"></textarea>
+            <div class="composer-actions">
+              <span id="postCount">0/500</span>
+              <button id="postButton" class="primary-button compact" type="submit">Post</button>
+            </div>
+          </form>
+        </div>
+        <div id="feed" class="feed"></div>
+      </section>
+
+      <section id="exploreView" class="view">
+        <div class="section-heading"><h2 id="exploreTitle">Explore</h2></div>
+        <div class="search-box"><input id="searchInput" type="search" placeholder="Search people and posts" /><span>⌕</span></div>
+        <div id="exploreFeed" class="feed"></div>
+      </section>
+
+      <section id="notificationsView" class="view">
+        <div class="section-heading"><h2 id="notificationsTitle">Notifications</h2></div>
+        <div id="notificationsList" class="notifications-list"></div>
+      </section>
+
+      <section id="profileView" class="view">
+        <div class="profile-card card">
+          <div id="profileAvatar" class="profile-avatar"></div>
+          <h2 id="profileName">Dany</h2>
+          <p id="profileHandle" class="muted">@dany</p>
+          <p id="profileBio">Welcome to my Dany Social profile.</p>
+          <div class="profile-stats"><div><strong id="postStat">0</strong><span id="postsStatLabel">Posts</span></div><div><strong>1.2K</strong><span id="followersLabel">Followers</span></div><div><strong>284</strong><span id="followingLabel">Following</span></div></div>
+          <button id="logoutButton" class="secondary-button" type="button">Sign out</button>
+        </div>
+      </section>
+    </main>
+
+    <aside class="right-panel">
+      <div class="card trends"><h3 id="trendsTitle">Trending</h3><div id="trends"></div></div>
+      <div class="card suggestions"><h3 id="suggestionsTitle">People to follow</h3><div id="suggestions"></div></div>
+    </aside>
+  </div>
+
+  <nav id="mobileNav" class="mobile-nav hidden" aria-label="Mobile navigation">
+    <button class="mobile-item active" data-view="feed">⌂<span id="mobileHome">Home</span></button>
+    <button class="mobile-item" data-view="explore">⌕<span id="mobileExplore">Explore</span></button>
+    <button class="mobile-item" data-view="notifications">♢<span id="mobileNotifications">Alerts</span></button>
+    <button class="mobile-item" data-view="profile">◎<span id="mobileProfile">Profile</span></button>
+  </nav>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

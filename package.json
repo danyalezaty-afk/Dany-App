@@ -1,0 +1,17 @@
+{
+  "name": "dany-social",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:add": "cap add android",
+    "android:build": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/cli": "^7.4.3"
+  }
+}
